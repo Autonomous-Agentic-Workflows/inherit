@@ -1,0 +1,51 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate bundle outputs
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          root = Path('.')
+          required = [root / 'README.md', root / 'ARCHITECTURE.md']
+          for item in required:
+              if not item.exists():
+                  raise SystemExit(f'missing required file: {item}')
+          readme = (root / 'README.md').read_text(encoding='utf-8')
+          for heading in ['### Architecture overview', '### Setup instructions', '### Security considerations']:
+              if heading not in readme:
+                  raise SystemExit(f'missing heading: {heading}')
+          print('context bundle surface OK')
+          PY
+
+  yaml-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rhysd/actionlint@v1.7.7
+        with:
+          args: -color
+
+  security-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan for obvious secrets
+        run: |
+          set -euo pipefail
+          if git grep -nI -E 'BEGIN (RSA|OPENSSH|EC|DSA) PRIVATE KEY|ghp_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35,}' -- . ':!*.png' ':!*.jpg' ':!*.jpeg' ':!*.gif' ':!*.svg'; then
+            echo 'Secret-like material found in the repository.'
+            exit 1
+          fi

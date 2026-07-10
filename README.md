@@ -59,3 +59,25 @@ Get-Content memory_inventory.json
 - Keep examples generic and safe to run from a clean checkout.
 
 For related tooling, see [Autonomous Agentic Workflows](https://github.com/Autonomous-Agentic-Workflows).
+
+## Repository hardening quick reference
+
+### Architecture overview
+See `ARCHITECTURE.md` for the context-bundle pipeline and sanitization boundaries. This repository extracts non-sensitive operational context and publishes it as portable handoff material.
+
+### Setup instructions
+1. Clone the repository.
+2. Create a virtual environment if you add or run scripts locally.
+3. Install dependencies from the repository manifest before executing any future tooling.
+
+### How to run orchestrators
+- There is no bundled orchestrator yet.
+- When a scanner or packager is added, run the repository's documented inheritance command from the repo root and review the generated bundle before sharing it.
+
+### Configuration guide
+- The primary outputs are `inherited_context.md` and `memory_inventory.json`.
+- Keep source selection bounded and review sanitized output before promotion.
+
+### Security considerations
+- Do not include secrets, tokens, keys, account identifiers, or full wallet identifiers in bundles.
+- Keep the scanner conservative and opt-in; avoid broad filesystem collection by default.
