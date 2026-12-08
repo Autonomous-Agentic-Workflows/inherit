@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inherit"
+version = "0.1.0"
+description = "Sanitized context bundling for agent and model artifacts: source selection -> inspect -> sanitize -> inventory -> bundle."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Autonomous Agentic Workflows" }]
+keywords = ["agents", "context", "sanitization", "memory", "handoff"]
+# Standard library only: the scanner, redactor, and CLI have no third-party imports.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+inherit = "inherit.cli:main"
+
+[tool.setuptools]
+packages = ["inherit"]
+
+[tool.setuptools.package-data]
+inherit = ["SENSITIVE_REPOS.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

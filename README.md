@@ -13,6 +13,10 @@ The project is intended to:
 
 Use it for context handoff, audit preparation, and cross-agent continuity. Do not use it to publish secrets or private recovery material.
 
+## Implementation
+
+The `inherit` package now lives in this repository (directory `inherit/`, tests in `tests/`). It was previously implemented out-of-tree in `agent-hub/ops/inherit/`; that copy remains in agent-hub as an archive only and will be removed by a follow-up PR. This repo is the single source of truth: the package is installable as `inherit` (standard library only) and ships `SENSITIVE_REPOS.txt` as package data.
+
 ## Setup
 
 Clone the repository and enter the workspace:
@@ -22,12 +26,13 @@ git clone https://github.com/Autonomous-Agentic-Workflows/inherit.git
 cd inherit
 ```
 
-If scripts are added in this repository, prefer a project-local virtual environment and install dependencies from the repository's dependency manifest before running them:
+If scripts are added in this repository, prefer a project-local virtual environment and install the package (editable, with test extras) before running its tooling:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
+python -m pip install -e ".[test]"
 ```
 
 ## Usage examples
@@ -71,8 +76,9 @@ See `ARCHITECTURE.md` for the context-bundle pipeline and sanitization boundarie
 3. Install dependencies from the repository manifest before executing any future tooling.
 
 ### How to run orchestrators
-- There is no bundled orchestrator yet.
-- When a scanner or packager is added, run the repository's documented inheritance command from the repo root and review the generated bundle before sharing it.
+- There is no bundled orchestrator. The packaged CLI is `inherit`:
+  `inherit scan <ROOT> --out <OUT_DIR> --label <LABEL> [--sensitive-file SENSITIVE_REPOS.txt] [--max-preview-bytes N]`
+- Run it from the repo root (or anywhere — it is installed) and review the generated bundle before sharing it.
 
 ### Configuration guide
 - The primary outputs are `inherited_context.md` and `memory_inventory.json`.

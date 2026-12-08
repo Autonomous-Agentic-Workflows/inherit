@@ -1,0 +1,32 @@
+# SENSITIVE_REPOS.txt
+#
+# Directory-name fragments (case-sensitive substring match against full path,
+# forward-slash normalised). Any file under any directory whose name contains
+# one of these fragments is skipped by os_census.py walker and excluded from
+# inherit scan roots. DO NOT add specific paths here — only directory names
+# that indicate "this whole subtree is sensitive".
+#
+# Rationale (per Documents/hehe.md and the agentic fleet roadmap):
+#   Recovery material (passphrases, WIF keys, BIP-39 mnemonics, target
+#   addresses) is scattered across many .md and chat exports. Never
+#   auto-commit them. Use `inherit scan --redact` first, then index.
+
+# --- Windows-side sensitive directories ---
+local-recovery
+MasterRecovery3
+MasterRecoveryAgents
+MasterRecoveryAgents_temp
+wallet-recovery-wizard
+wallet-recovery-wizard-personal
+btcrecover
+btcrecover-personal
+
+# --- Copilot worktrees containing recovery content ---
+copilot-worktrees/local-recovery
+
+# --- WSL-side mirrors of the above ---
+home/conor-ops/local-recovery
+home/conor-ops/MasterRecovery3
+home/conor-ops/MasterRecoveryAgents
+home/conor-ops/wallet-recovery-wizard
+home/conor-ops/btcrecover
