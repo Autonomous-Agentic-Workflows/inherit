@@ -59,7 +59,27 @@ python -m unittest discover -s tests -v
 ## Outputs
 
 - `inherited_context.md` - human-readable sanitized context summary.
-- `memory_inventory.json` - machine-readable inventory of discovered memory/context items.
+- `memory_inventory.json` - validated provider inventory.
+- `context_map.json` - Agent-Brain-compatible shared context map.
+- `brain_events.json` - typed events ready for Agent-Brain ingestion.
+
+## Connect the pipeline to Agent-Brain
+
+The local command always writes the complete chain:
+
+```text
+provider snapshot -> inherited context -> context map -> Agent-Brain events
+```
+
+To keep setup offline and safe, ingestion is opt-in. Start or deploy Agent-Brain, set its secret in the environment, then publish the generated events:
+
+```powershell
+$env:BRAIN_AGENT_SECRET = Read-Host "Agent-Brain secret"
+inherit-context $HOME\provider-context.json --output-dir . --brain-url http://127.0.0.1:8000
+Remove-Item Env:BRAIN_AGENT_SECRET
+```
+
+Use `--brain-secret-env <NAME>` when the secret is stored under a different environment variable. The secret is never accepted on the command line or written into any generated artifact. Local outputs are still written if remote delivery fails, and the command returns a failure so orchestrators do not mistake partial delivery for success.
 
 ## Contributing
 
@@ -88,6 +108,9 @@ See `ARCHITECTURE.md` for the context-bundle pipeline and sanitization boundarie
 - The primary outputs are `inherited_context.md` and `memory_inventory.json`.
 - Use the strict schema in `providers.example.json`.
 - Keep source snapshots private and review sanitized output before promotion.
+- `context_map.json` uses Agent-Brain's shared-map shape.
+- `brain_events.json` uses the Agent-Brain event-ingestion contract.
+- Pass `--brain-url` only when live delivery is desired.
 
 ### Security considerations
 - Do not include secrets, tokens, keys, account identifiers, or full wallet identifiers in bundles.
