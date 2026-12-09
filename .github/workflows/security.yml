@@ -16,9 +16,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: actions/setup-go@v5
         with:
-          args: detect --source . --no-banner --redact --exit-code 1
+          go-version: stable
+      - name: Run open-source Gitleaks
+        run: |
+          go run github.com/zricethezav/gitleaks/v8@v8.30.0 \
+            detect --source . --no-banner --redact --exit-code 1
 
   dependency-review:
     if: github.event_name == 'pull_request'
@@ -30,7 +34,22 @@ jobs:
       - name: Skip when no dependency manifests exist
         id: manifests
         run: |
-          if find . -type f \( -name 'package.json' -o -name 'package-lock.json' -o -name 'bun.lock' -o -name 'bun.lockb' -o -name 'requirements.txt' -o -name 'pyproject.toml' -o -name 'poetry.lock' -o -name 'Pipfile' -o -name 'Cargo.toml' -o -name 'go.mod' \) | grep -q .; then
+          has_dependencies=false
+          dependency_manifest="$(find . -type f \( -name 'package.json' -o -name 'package-lock.json' -o -name 'bun.lock' -o -name 'bun.lockb' -o -name 'requirements.txt' -o -name 'poetry.lock' -o -name 'Pipfile' -o -name 'Cargo.toml' -o -name 'go.mod' \) -print -quit)"
+          if [[ -n "$dependency_manifest" ]]; then
+            has_dependencies=true
+          elif [[ -f pyproject.toml ]]; then
+            has_dependencies=$(python - <<'PY'
+          import tomllib
+          from pathlib import Path
+
+          project = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8")).get("project", {})
+          print("true" if project.get("dependencies") else "false")
+          PY
+            )
+          fi
+
+          if [[ "$has_dependencies" == "true" ]]; then
             echo 'present=true' >> "$GITHUB_OUTPUT"
           else
             echo 'present=false' >> "$GITHUB_OUTPUT"

@@ -1,0 +1,39 @@
+{
+  "workspace": {
+    "provider": "github_copilot",
+    "repository": "owner/repository",
+    "default_branch": "main",
+    "working_branch": "feature/context-handoff",
+    "visibility": "private",
+    "scanner_present": true
+  },
+  "providers": [
+    {
+      "name": "github_copilot",
+      "status": "connected",
+      "items": [
+        {
+          "kind": "workspace",
+          "summary": "Active coding provider for the current repository workspace"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "status": "connected",
+      "items": [
+        {
+          "kind": "authentication",
+          "summary": "Authenticated repository access verified"
+        }
+      ]
+    },
+    {
+      "name": "slack",
+      "status": "partially_connected",
+      "note": "Configure the local MCP connection before importing private workspace metadata",
+      "items": []
+    }
+  ]
+}
+
