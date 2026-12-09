@@ -4,11 +4,12 @@
 
 ## Pipeline
 
-1. **Source selection** — the operator chooses a bounded input directory.
-2. **Inspection** — the scanner reads local agent, model, or workflow artifacts.
-3. **Sanitization** — sensitive material is excluded or masked.
-4. **Inventory generation** — discovered items are indexed into machine-readable metadata.
-5. **Bundle emission** — a human-readable context summary is written for downstream use.
+1. **Provider collection** — an MCP server, workflow, or human creates a bounded provider snapshot.
+2. **Source selection** — the operator passes one explicit JSON snapshot to `inherit-context`.
+3. **Validation** — unknown fields and invalid types are rejected.
+4. **Sanitization** — common sensitive values are excluded or masked recursively.
+5. **Inventory generation** — validated items are indexed into machine-readable metadata.
+6. **Bundle emission** — human-readable and machine-readable artifacts are written together.
 
 ## Expected outputs
 
@@ -22,3 +23,5 @@
 - Keep the source set bounded and explicit.
 - Never publish secrets, private keys, seed phrases, passphrases, or wallet identifiers.
 - Prefer conservative defaults and reviewable output.
+- Keep provider network access in the surrounding orchestrator; the local packager is offline by design.
+- Preserve project ownership in generated bundles and documentation.

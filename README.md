@@ -2,6 +2,8 @@
 
 `inherit` builds sanitized context bundles from local agent and model artifacts so autonomous workflow tools can resume with useful memory without exposing sensitive source material. It is part of the [Autonomous Agentic Workflows](https://github.com/Autonomous-Agentic-Workflows) organization.
 
+Created and maintained by **Conor Gold ([@conor-ops](https://github.com/conor-ops))**. See [CREDITS.md](CREDITS.md).
+
 ## Purpose
 
 The project is intended to:
@@ -22,28 +24,36 @@ git clone https://github.com/Autonomous-Agentic-Workflows/inherit.git
 cd inherit
 ```
 
-If scripts are added in this repository, prefer a project-local virtual environment and install dependencies from the repository's dependency manifest before running them:
+The local runner uses only the Python standard library:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
+python -m pip install --editable .
 ```
 
 ## Usage examples
 
-The expected workflow is:
+The local workflow is:
 
-1. choose a bounded source directory containing agent or workflow artifacts;
-2. run the repository's inheritance scanner or packaging command;
-3. review the generated `inherited_context.md` and `memory_inventory.json`; and
-4. remove or mask any sensitive values before sharing results.
+1. copy `providers.example.json` to a file outside version control, such as `$HOME\provider-context.json`;
+2. populate it with bounded metadata collected from the providers in the current task;
+3. run `inherit-context` against that snapshot; and
+4. review the generated `inherited_context.md` and `memory_inventory.json` before sharing them.
 
-Example review commands after a context bundle is generated:
+```powershell
+inherit-context $HOME\provider-context.json --output-dir .
+```
+
+The command rejects unknown fields, recursively redacts common email, URL, identifier, token, and secret patterns, and writes both output files only after the complete input has been validated. It does not read outside the explicitly supplied snapshot and does not contact external providers.
+
+Review commands:
 
 ```powershell
 Get-Content inherited_context.md
 Get-Content memory_inventory.json
+python -m unittest discover -s tests -v
 ```
 
 ## Outputs
@@ -71,13 +81,16 @@ See `ARCHITECTURE.md` for the context-bundle pipeline and sanitization boundarie
 3. Install dependencies from the repository manifest before executing any future tooling.
 
 ### How to run orchestrators
-- There is no bundled orchestrator yet.
-- When a scanner or packager is added, run the repository's documented inheritance command from the repo root and review the generated bundle before sharing it.
+- Use `inherit-context <snapshot.json> --output-dir <directory>` to package provider metadata.
+- The optional provider-specific collection step belongs in the caller's MCP or workflow environment; this repository deliberately owns only bounded, sanitized packaging.
 
 ### Configuration guide
 - The primary outputs are `inherited_context.md` and `memory_inventory.json`.
-- Keep source selection bounded and review sanitized output before promotion.
+- Use the strict schema in `providers.example.json`.
+- Keep source snapshots private and review sanitized output before promotion.
 
 ### Security considerations
 - Do not include secrets, tokens, keys, account identifiers, or full wallet identifiers in bundles.
 - Keep the scanner conservative and opt-in; avoid broad filesystem collection by default.
+- Unknown input fields are rejected rather than silently copied into generated outputs.
+- External provider credentials are never stored in this repository.

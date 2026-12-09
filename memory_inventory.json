@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T03:28:00Z",
+  "generated_at": "2026-12-09T03:31:43Z",
+  "created_by": "@conor-ops",
   "bundle": {
     "sanitized": true,
     "excluded_categories": [
@@ -19,7 +20,7 @@
     "default_branch": "main",
     "working_branch": "conor-ops-inherit-provider-context",
     "visibility": "private",
-    "scanner_present": false
+    "scanner_present": true
   },
   "providers": [
     {
