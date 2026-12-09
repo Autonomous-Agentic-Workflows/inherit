@@ -3,27 +3,27 @@
     "event_type": "context.map.updated",
     "source": "inherit",
     "source_type": "integration",
-    "observed_at": "2026-12-09T05:18:06Z",
+    "observed_at": "2026-12-09T05:29:47Z",
     "owner": "@conor-ops",
     "confidence": 1.0,
     "staleable": true,
-    "dedupe_key": "inherit:context-map:f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d",
-    "trace_id": "inherit:f058eaf71e6ca21dde5e586f5cf66b429fded1ea",
+    "dedupe_key": "inherit:context-map:4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4",
+    "trace_id": "inherit:4c0df4c9e05e89add657fd54dae992edecfa9bb8",
     "caller": "inherit-context",
     "provenance": {
       "repository": "Autonomous-Agentic-Workflows/inherit",
       "component": "inherit_context",
-      "context_map_sha256": "f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d"
+      "context_map_sha256": "4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4"
     },
     "payload": {
       "context_map": {
         "version": 1,
-        "updated_at": "2026-12-09T05:18:06Z",
+        "updated_at": "2026-12-09T05:29:47Z",
         "projects": {
           "inherit": {
             "name": "inherit cross-provider context",
             "status": "blocked",
-            "summary": "Sanitized context bundle for Autonomous-Agentic-Workflows/inherit; 6 ready, 2 partial, 1 unavailable providers.",
+            "summary": "Sanitized context bundle for Autonomous-Agentic-Workflows/inherit; 6 ready, 2 partial, 1 unavailable providers; 1 ready, 0 partial, 0 unavailable connectors.",
             "completed": [
               "github_copilot: connected",
               "github: connected",
@@ -33,7 +33,8 @@
               "atlassian: partially_connected",
               "octopus_deploy: unavailable",
               "composio: partially_connected",
-              "firecrawl: available_not_needed"
+              "firecrawl: available_not_needed",
+              "connector github-mcp-server: connected"
             ],
             "next": [
               "atlassian: connection is incomplete",
@@ -43,7 +44,7 @@
             "owners": [
               "@conor-ops"
             ],
-            "updated_at": "2026-12-09T05:18:06Z"
+            "updated_at": "2026-12-09T05:29:47Z"
           }
         },
         "facts": {
@@ -52,7 +53,14 @@
           "inherit.connected_providers": "6",
           "inherit.partial_providers": "2",
           "inherit.unavailable_providers": "1",
-          "inherit.context_sanitized": "true"
+          "inherit.connected_connectors": "1",
+          "inherit.partial_connectors": "0",
+          "inherit.unavailable_connectors": "0",
+          "inherit.context_sanitized": "true",
+          "inherit.sources.count": "2",
+          "inherit.sources.connector.github.1": "repository: Repository metadata available through the GitHub connector",
+          "inherit.sources.provider.github.2": "repository: Current repository metadata and branch context available through the GitHub provider",
+          "inherit.connectors.github-mcp-server": "connected"
         },
         "pending": [
           "atlassian: connection is incomplete",
@@ -67,17 +75,17 @@
     "event_type": "context.provider.observed",
     "source": "inherit:github_copilot",
     "source_type": "integration",
-    "observed_at": "2026-12-09T05:18:06Z",
+    "observed_at": "2026-12-09T05:29:47Z",
     "owner": "@conor-ops",
     "confidence": 1.0,
     "staleable": true,
     "dedupe_key": "inherit:provider:github_copilot:a3921cb8e1d2f860f8792ba7b250c8f9f2a30e92c54a194e5eeb11506864a063",
-    "trace_id": "inherit:f058eaf71e6ca21dde5e586f5cf66b429fded1ea",
+    "trace_id": "inherit:4c0df4c9e05e89add657fd54dae992edecfa9bb8",
     "caller": "inherit-context",
     "provenance": {
       "repository": "Autonomous-Agentic-Workflows/inherit",
       "component": "inherit_context",
-      "context_map_sha256": "f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d",
+      "context_map_sha256": "4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4",
       "provider": "github_copilot"
     },
     "payload": {
@@ -90,17 +98,17 @@
     "event_type": "context.provider.observed",
     "source": "inherit:github",
     "source_type": "integration",
-    "observed_at": "2026-12-09T05:18:06Z",
+    "observed_at": "2026-12-09T05:29:47Z",
     "owner": "@conor-ops",
     "confidence": 1.0,
     "staleable": true,
     "dedupe_key": "inherit:provider:github:bb0096b38cf440629b8868e7bab4ebc27fd19092ede1460501e0c706fdfb4ebb",
-    "trace_id": "inherit:f058eaf71e6ca21dde5e586f5cf66b429fded1ea",
+    "trace_id": "inherit:4c0df4c9e05e89add657fd54dae992edecfa9bb8",
     "caller": "inherit-context",
     "provenance": {
       "repository": "Autonomous-Agentic-Workflows/inherit",
       "component": "inherit_context",
-      "context_map_sha256": "f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d",
+      "context_map_sha256": "4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4",
       "provider": "github"
     },
     "payload": {
@@ -113,17 +121,17 @@
     "event_type": "context.provider.observed",
     "source": "inherit:slack",
     "source_type": "integration",
-    "observed_at": "2026-12-09T05:18:06Z",
+    "observed_at": "2026-12-09T05:29:47Z",
     "owner": "@conor-ops",
     "confidence": 1.0,
     "staleable": true,
     "dedupe_key": "inherit:provider:slack:9fe4ae32caed31300ffc70e3dc0cbf98604e70131ebf64d753cbeb0bbbd4cde0",
-    "trace_id": "inherit:f058eaf71e6ca21dde5e586f5cf66b429fded1ea",
+    "trace_id": "inherit:4c0df4c9e05e89add657fd54dae992edecfa9bb8",
     "caller": "inherit-context",
     "provenance": {
       "repository": "Autonomous-Agentic-Workflows/inherit",
       "component": "inherit_context",
-      "context_map_sha256": "f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d",
+      "context_map_sha256": "4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4",
       "provider": "slack"
     },
     "payload": {
@@ -136,17 +144,17 @@
     "event_type": "context.provider.observed",
     "source": "inherit:basic_memory",
     "source_type": "integration",
-    "observed_at": "2026-12-09T05:18:06Z",
+    "observed_at": "2026-12-09T05:29:47Z",
     "owner": "@conor-ops",
     "confidence": 1.0,
     "staleable": true,
     "dedupe_key": "inherit:provider:basic_memory:5587b71811040a8abf69edf8356b748d712fe5bb2ea6fd2da0118aa0f5878b27",
-    "trace_id": "inherit:f058eaf71e6ca21dde5e586f5cf66b429fded1ea",
+    "trace_id": "inherit:4c0df4c9e05e89add657fd54dae992edecfa9bb8",
     "caller": "inherit-context",
     "provenance": {
       "repository": "Autonomous-Agentic-Workflows/inherit",
       "component": "inherit_context",
-      "context_map_sha256": "f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d",
+      "context_map_sha256": "4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4",
       "provider": "basic_memory"
     },
     "payload": {
@@ -159,17 +167,17 @@
     "event_type": "context.provider.observed",
     "source": "inherit:cloudflare",
     "source_type": "integration",
-    "observed_at": "2026-12-09T05:18:06Z",
+    "observed_at": "2026-12-09T05:29:47Z",
     "owner": "@conor-ops",
     "confidence": 1.0,
     "staleable": true,
     "dedupe_key": "inherit:provider:cloudflare:ac2c15affb3f0ce86448085ce16d3d0874f0083ddf18a07b5bd5e0efdb583bd8",
-    "trace_id": "inherit:f058eaf71e6ca21dde5e586f5cf66b429fded1ea",
+    "trace_id": "inherit:4c0df4c9e05e89add657fd54dae992edecfa9bb8",
     "caller": "inherit-context",
     "provenance": {
       "repository": "Autonomous-Agentic-Workflows/inherit",
       "component": "inherit_context",
-      "context_map_sha256": "f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d",
+      "context_map_sha256": "4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4",
       "provider": "cloudflare"
     },
     "payload": {
@@ -182,17 +190,17 @@
     "event_type": "context.provider.observed",
     "source": "inherit:atlassian",
     "source_type": "integration",
-    "observed_at": "2026-12-09T05:18:06Z",
+    "observed_at": "2026-12-09T05:29:47Z",
     "owner": "@conor-ops",
     "confidence": 0.5,
     "staleable": true,
     "dedupe_key": "inherit:provider:atlassian:529ee3949ff367b5136658fc33da910522cb3e087c9296a03bcbf9f53da0db4c",
-    "trace_id": "inherit:f058eaf71e6ca21dde5e586f5cf66b429fded1ea",
+    "trace_id": "inherit:4c0df4c9e05e89add657fd54dae992edecfa9bb8",
     "caller": "inherit-context",
     "provenance": {
       "repository": "Autonomous-Agentic-Workflows/inherit",
       "component": "inherit_context",
-      "context_map_sha256": "f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d",
+      "context_map_sha256": "4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4",
       "provider": "atlassian"
     },
     "payload": {
@@ -205,17 +213,17 @@
     "event_type": "context.provider.observed",
     "source": "inherit:octopus_deploy",
     "source_type": "integration",
-    "observed_at": "2026-12-09T05:18:06Z",
+    "observed_at": "2026-12-09T05:29:47Z",
     "owner": "@conor-ops",
     "confidence": 0.5,
     "staleable": true,
     "dedupe_key": "inherit:provider:octopus_deploy:fdc7e8de576ac53093dc12c45d35d9bc68e16c93861c3b73b11c5e7cfc171380",
-    "trace_id": "inherit:f058eaf71e6ca21dde5e586f5cf66b429fded1ea",
+    "trace_id": "inherit:4c0df4c9e05e89add657fd54dae992edecfa9bb8",
     "caller": "inherit-context",
     "provenance": {
       "repository": "Autonomous-Agentic-Workflows/inherit",
       "component": "inherit_context",
-      "context_map_sha256": "f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d",
+      "context_map_sha256": "4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4",
       "provider": "octopus_deploy"
     },
     "payload": {
@@ -228,17 +236,17 @@
     "event_type": "context.provider.observed",
     "source": "inherit:composio",
     "source_type": "integration",
-    "observed_at": "2026-12-09T05:18:06Z",
+    "observed_at": "2026-12-09T05:29:47Z",
     "owner": "@conor-ops",
     "confidence": 0.5,
     "staleable": true,
     "dedupe_key": "inherit:provider:composio:cb44fb05fa9026086e4db296f4d5319d6f1076e4c00e948d98a5c4f1f3ddd517",
-    "trace_id": "inherit:f058eaf71e6ca21dde5e586f5cf66b429fded1ea",
+    "trace_id": "inherit:4c0df4c9e05e89add657fd54dae992edecfa9bb8",
     "caller": "inherit-context",
     "provenance": {
       "repository": "Autonomous-Agentic-Workflows/inherit",
       "component": "inherit_context",
-      "context_map_sha256": "f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d",
+      "context_map_sha256": "4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4",
       "provider": "composio"
     },
     "payload": {
@@ -251,17 +259,17 @@
     "event_type": "context.provider.observed",
     "source": "inherit:firecrawl",
     "source_type": "integration",
-    "observed_at": "2026-12-09T05:18:06Z",
+    "observed_at": "2026-12-09T05:29:47Z",
     "owner": "@conor-ops",
     "confidence": 0.5,
     "staleable": true,
     "dedupe_key": "inherit:provider:firecrawl:1f61258e396a9b8d84aa15d88aa1808ec6541b398c941a5fc8d41b6fd8478761",
-    "trace_id": "inherit:f058eaf71e6ca21dde5e586f5cf66b429fded1ea",
+    "trace_id": "inherit:4c0df4c9e05e89add657fd54dae992edecfa9bb8",
     "caller": "inherit-context",
     "provenance": {
       "repository": "Autonomous-Agentic-Workflows/inherit",
       "component": "inherit_context",
-      "context_map_sha256": "f058eaf71e6ca21dde5e586f5cf66b429fded1eaa4c989a52854740df7546f8d",
+      "context_map_sha256": "4c0df4c9e05e89add657fd54dae992edecfa9bb893108d1165e5a7b7e9f454f4",
       "provider": "firecrawl"
     },
     "payload": {

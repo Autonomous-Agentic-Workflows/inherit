@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T05:18:06Z",
+  "generated_at": "2026-12-09T05:29:47Z",
   "created_by": "@conor-ops",
   "bundle": {
     "sanitized": true,
@@ -31,7 +31,8 @@
           "kind": "workspace",
           "summary": "Active coding provider for the current repository workspace"
         }
-      ]
+      ],
+      "sources": []
     },
     {
       "name": "github",
@@ -44,6 +45,12 @@
         {
           "kind": "authentication",
           "summary": "Authenticated access verified"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "repository",
+          "summary": "Current repository metadata and branch context available through the GitHub provider"
         }
       ]
     },
@@ -60,7 +67,8 @@
           "summary": "14 active conversations or channels: 3 channels and 11 direct or group conversations",
           "contents_inherited": false
         }
-      ]
+      ],
+      "sources": []
     },
     {
       "name": "basic_memory",
@@ -75,7 +83,8 @@
           "summary": "No notes, observations, or relations changed in the last 30 days",
           "count": 0
         }
-      ]
+      ],
+      "sources": []
     },
     {
       "name": "cloudflare",
@@ -85,7 +94,8 @@
           "kind": "authentication",
           "summary": "Authenticated access verified; account details omitted"
         }
-      ]
+      ],
+      "sources": []
     },
     {
       "name": "atlassian",
@@ -100,13 +110,15 @@
           "summary": "No accessible sites or products reported",
           "count": 0
         }
-      ]
+      ],
+      "sources": []
     },
     {
       "name": "octopus_deploy",
       "status": "unavailable",
       "items": [],
-      "error": "Invalid endpoint URL"
+      "error": "Invalid endpoint URL",
+      "sources": []
     },
     {
       "name": "composio",
@@ -121,13 +133,45 @@
           "kind": "orgx",
           "summary": "Identity discovery failed because no endpoint base URL is configured"
         }
-      ]
+      ],
+      "sources": []
     },
     {
       "name": "firecrawl",
       "status": "available_not_needed",
       "items": [],
-      "note": "Public research capability only; no private user context inherited"
+      "note": "Public research capability only; no private user context inherited",
+      "sources": []
+    }
+  ],
+  "connectors": [
+    {
+      "name": "github-mcp-server",
+      "provider": "github",
+      "status": "connected",
+      "sources": [
+        {
+          "kind": "repository",
+          "summary": "Repository metadata available through the GitHub connector"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "provider": "github",
+      "channel": "connector",
+      "connector": "github-mcp-server",
+      "status": "connected",
+      "kind": "repository",
+      "summary": "Repository metadata available through the GitHub connector"
+    },
+    {
+      "provider": "github",
+      "channel": "provider",
+      "status": "connected",
+      "kind": "repository",
+      "summary": "Current repository metadata and branch context available through the GitHub provider"
     }
   ]
 }

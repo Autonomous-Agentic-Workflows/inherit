@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T05:18:06Z",
+  "updated_at": "2026-12-09T05:29:47Z",
   "projects": {
     "inherit": {
       "name": "inherit cross-provider context",
       "status": "blocked",
-      "summary": "Sanitized context bundle for Autonomous-Agentic-Workflows/inherit; 6 ready, 2 partial, 1 unavailable providers.",
+      "summary": "Sanitized context bundle for Autonomous-Agentic-Workflows/inherit; 6 ready, 2 partial, 1 unavailable providers; 1 ready, 0 partial, 0 unavailable connectors.",
       "completed": [
         "github_copilot: connected",
         "github: connected",
@@ -15,7 +15,8 @@
         "atlassian: partially_connected",
         "octopus_deploy: unavailable",
         "composio: partially_connected",
-        "firecrawl: available_not_needed"
+        "firecrawl: available_not_needed",
+        "connector github-mcp-server: connected"
       ],
       "next": [
         "atlassian: connection is incomplete",
@@ -25,7 +26,7 @@
       "owners": [
         "@conor-ops"
       ],
-      "updated_at": "2026-12-09T05:18:06Z"
+      "updated_at": "2026-12-09T05:29:47Z"
     }
   },
   "facts": {
@@ -34,7 +35,14 @@
     "inherit.connected_providers": "6",
     "inherit.partial_providers": "2",
     "inherit.unavailable_providers": "1",
-    "inherit.context_sanitized": "true"
+    "inherit.connected_connectors": "1",
+    "inherit.partial_connectors": "0",
+    "inherit.unavailable_connectors": "0",
+    "inherit.context_sanitized": "true",
+    "inherit.sources.count": "2",
+    "inherit.sources.connector.github.1": "repository: Repository metadata available through the GitHub connector",
+    "inherit.sources.provider.github.2": "repository: Current repository metadata and branch context available through the GitHub provider",
+    "inherit.connectors.github-mcp-server": "connected"
   },
   "pending": [
     "atlassian: connection is incomplete",

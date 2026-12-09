@@ -60,6 +60,7 @@ python -m unittest discover -s tests -v
 
 - `inherited_context.md` - human-readable sanitized context summary.
 - `memory_inventory.json` - validated provider inventory.
+- `sources` in `memory_inventory.json` - source records collected through provider connectors and directly through providers.
 - `context_map.json` - Agent-Brain-compatible shared context map.
 - `brain_events.json` - typed events ready for Agent-Brain ingestion.
 
@@ -70,6 +71,10 @@ The local command always writes the complete chain:
 ```text
 provider snapshot -> inherited context -> context map -> Agent-Brain events
 ```
+
+Declare connector-backed sources in the optional top-level `connectors` array and provider-native sources in each provider's optional `sources` array. The generated inventory unifies both forms with an explicit `channel`, provider, status, and sanitized summary; the context map and brain event include those sources for downstream consumers.
+
+Only providers and connectors verified by the operator should appear in a snapshot. Add Claude, ChatGPT, Codex, Grok, Gemini, Google Workspace, AGY, gcloud, VS Code, or any other source only after collecting its actual authenticated metadata; the packager does not create placeholder connections or claim to authenticate to external services.
 
 To keep setup offline and safe, ingestion is opt-in. Start or deploy Agent-Brain, set its secret in the environment, then publish the generated events:
 

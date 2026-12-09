@@ -20,8 +20,10 @@ ALLOWED_WORKSPACE_FIELDS = {
     "visibility",
     "scanner_present",
 }
-ALLOWED_PROVIDER_FIELDS = {"name", "status", "items", "note", "error"}
+ALLOWED_PROVIDER_FIELDS = {"name", "status", "items", "sources", "note", "error"}
 ALLOWED_ITEM_FIELDS = {"kind", "summary", "count", "contents_inherited"}
+ALLOWED_SOURCE_FIELDS = {"kind", "summary"}
+ALLOWED_CONNECTOR_FIELDS = {"name", "provider", "status", "sources", "note"}
 MAX_INPUT_BYTES = 1_000_000
 PROVIDER_STATUSES = {"connected", "partially_connected", "unavailable", "available_not_needed"}
 
@@ -101,7 +103,12 @@ def parse_input(path: Path) -> dict[str, Any]:
     except json.JSONDecodeError as exc:
         raise InputError(f"{path} is not valid JSON: {exc.msg}") from exc
 
-    data = _require_keys(raw, "input", {"workspace", "providers"}, {"workspace", "providers"})
+    data = _require_keys(
+        raw,
+        "input",
+        {"workspace", "providers", "connectors"},
+        {"workspace", "providers"},
+    )
     workspace = _require_keys(
         data["workspace"],
         "workspace",
@@ -156,7 +163,13 @@ def parse_input(path: Path) -> dict[str, Any]:
                     f"providers[{provider_index}].items[{item_index}].contents_inherited must be a boolean"
                 )
             normalized_items.append(sanitize(item))
-        normalized_provider = sanitize({**provider, "items": normalized_items})
+        normalized_provider_sources = _parse_sources(
+            provider.get("sources", []),
+            f"providers[{provider_index}].sources",
+        )
+        normalized_provider = sanitize(
+            {**provider, "items": normalized_items, "sources": normalized_provider_sources}
+        )
         normalized_providers.append(normalized_provider)
 
     if workspace["provider"] not in {provider["name"] for provider in normalized_providers}:
@@ -164,7 +177,86 @@ def parse_input(path: Path) -> dict[str, Any]:
             "providers must include the workspace.provider value with an explicit connectivity status"
         )
 
-    return sanitize({"workspace": workspace, "providers": normalized_providers})
+    normalized_connectors = []
+    connectors = data.get("connectors", [])
+    if not isinstance(connectors, list):
+        raise InputError("connectors must be an array")
+    for connector_index, raw_connector in enumerate(connectors):
+        connector = _require_keys(
+            raw_connector,
+            f"connectors[{connector_index}]",
+            ALLOWED_CONNECTOR_FIELDS,
+            {"name", "provider", "status", "sources"},
+        )
+        for field in ("name", "provider", "status"):
+            if not isinstance(connector[field], str) or not connector[field].strip():
+                raise InputError(f"connectors[{connector_index}].{field} must be a non-empty string")
+        if connector["status"] not in PROVIDER_STATUSES:
+            raise InputError(
+                f"connectors[{connector_index}].status must be one of "
+                f"{', '.join(sorted(PROVIDER_STATUSES))}"
+            )
+        if "note" in connector and not isinstance(connector["note"], str):
+            raise InputError(f"connectors[{connector_index}].note must be a string")
+        normalized_connectors.append(
+            sanitize(
+                {
+                    **connector,
+                    "sources": _parse_sources(
+                        connector["sources"],
+                        f"connectors[{connector_index}].sources",
+                    ),
+                }
+            )
+        )
+
+    return sanitize(
+        {"workspace": workspace, "providers": normalized_providers, "connectors": normalized_connectors}
+    )
+
+
+def _parse_sources(value: Any, location: str) -> list[dict[str, str]]:
+    if not isinstance(value, list):
+        raise InputError(f"{location} must be an array")
+    sources = []
+    for source_index, raw_source in enumerate(value):
+        source = _require_keys(
+            raw_source,
+            f"{location}[{source_index}]",
+            ALLOWED_SOURCE_FIELDS,
+            {"kind", "summary"},
+        )
+        for field in ("kind", "summary"):
+            if not isinstance(source[field], str) or not source[field].strip():
+                raise InputError(f"{location}[{source_index}].{field} must be a non-empty string")
+        sources.append(sanitize(source))
+    return sources
+
+
+def build_sources(source: dict[str, Any]) -> list[dict[str, str]]:
+    sources = []
+    for connector in source["connectors"]:
+        for item in connector["sources"]:
+            sources.append(
+                {
+                    "provider": connector["provider"],
+                    "channel": "connector",
+                    "connector": connector["name"],
+                    "status": connector["status"],
+                    **item,
+                }
+            )
+    for provider in source["providers"]:
+        for item in provider["sources"]:
+            sources.append(
+                {
+                    "provider": provider["name"],
+                    "channel": "provider",
+                    "status": provider["status"],
+                    **item,
+                }
+            )
+    return sources
 
 
 def build_inventory(source: dict[str, Any], generated_at: str) -> dict[str, Any]:
@@ -186,27 +278,55 @@ def build_inventory(source: dict[str, Any], generated_at: str) -> dict[str, Any]
         },
         "workspace": source["workspace"],
         "providers": source["providers"],
+        "connectors": source["connectors"],
+        "sources": build_sources(source),
     }
 
 
 def build_context_map(inventory: dict[str, Any]) -> dict[str, Any]:
     providers = inventory["providers"]
+    connectors = inventory["connectors"]
     unavailable = [provider["name"] for provider in providers if provider["status"] == "unavailable"]
     partial = [provider["name"] for provider in providers if provider["status"] == "partially_connected"]
+    unavailable_connectors = [item["name"] for item in connectors if item["status"] == "unavailable"]
+    partial_connectors = [item["name"] for item in connectors if item["status"] == "partially_connected"]
     connected = [
         provider["name"]
         for provider in providers
         if provider["status"] in {"connected", "available_not_needed"}
     ]
+    connected_connectors = [
+        item["name"] for item in connectors if item["status"] in {"connected", "available_not_needed"}
+    ]
     repository = str(inventory["workspace"]["repository"])
     slug = repository.rsplit("/", 1)[-1].lower()
-    status = "blocked" if unavailable else "active"
+    status = "blocked" if unavailable or unavailable_connectors else "active"
     pending = [
         f"{provider['name']}: {provider.get('error') or provider.get('note') or 'connection is incomplete'}"
         for provider in providers
         if provider["status"] in {"unavailable", "partially_connected"}
     ]
+    pending.extend(
+        f"connector {connector['name']}: "
+        f"{connector.get('note') or 'connection is incomplete'}"
+        for connector in connectors
+        if connector["status"] in {"unavailable", "partially_connected"}
+    )
     completed = [f"{name}: {status}" for name, status in _provider_status_pairs(providers)]
+    completed.extend(
+        f"connector {item['name']}: {item['status']}"
+        for item in connectors
+        if item["status"] in {"connected", "available_not_needed"}
+    )
+    source_facts = {
+        f"inherit.sources.{item['channel']}.{item['provider']}.{index}":
+        f"{item['kind']}: {item['summary']}"
+        for index, item in enumerate(inventory["sources"], start=1)
+    }
+    connector_facts = {
+        f"inherit.connectors.{item['name']}": item["status"]
+        for item in connectors
+    }
     return {
         "version": 1,
         "updated_at": inventory["generated_at"],
@@ -216,7 +336,9 @@ def build_context_map(inventory: dict[str, Any]) -> dict[str, Any]:
                 "status": status,
                 "summary": (
                     f"Sanitized context bundle for {repository}; "
-                    f"{len(connected)} ready, {len(partial)} partial, {len(unavailable)} unavailable providers."
+                    f"{len(connected)} ready, {len(partial)} partial, {len(unavailable)} unavailable providers; "
+                    f"{len(connected_connectors)} ready, {len(partial_connectors)} partial, "
+                    f"{len(unavailable_connectors)} unavailable connectors."
                 ),
                 "completed": completed,
                 "next": pending,
@@ -230,7 +352,13 @@ def build_context_map(inventory: dict[str, Any]) -> dict[str, Any]:
             "inherit.connected_providers": str(len(connected)),
             "inherit.partial_providers": str(len(partial)),
             "inherit.unavailable_providers": str(len(unavailable)),
+            "inherit.connected_connectors": str(len(connected_connectors)),
+            "inherit.partial_connectors": str(len(partial_connectors)),
+            "inherit.unavailable_connectors": str(len(unavailable_connectors)),
             "inherit.context_sanitized": "true",
+            "inherit.sources.count": str(len(inventory["sources"])),
+            **source_facts,
+            **connector_facts,
         },
         "pending": pending,
     }
@@ -356,6 +484,25 @@ def render_markdown(inventory: dict[str, Any]) -> str:
             f"| {_markdown_cell(str(provider['status']))} "
             f"| {_markdown_cell(detail)} |"
         )
+    if inventory.get("sources"):
+        lines.extend(
+            [
+                "",
+                "## Context sources",
+                "",
+                "| Provider | Ingestion path | Source | Status | Summary |",
+                "|---|---|---|---|---|",
+            ]
+        )
+        for source in inventory["sources"]:
+            source_name = source.get("connector", source["provider"])
+            lines.append(
+                f"| {_markdown_cell(source['provider'])} "
+                f"| {_markdown_cell(source['channel'])} "
+                f"| {_markdown_cell(source_name)} "
+                f"| {_markdown_cell(source['status'])} "
+                f"| {_markdown_cell(source['kind'] + ': ' + source['summary'])} |"
+            )
     lines.extend(
         [
             "",

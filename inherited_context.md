@@ -1,6 +1,6 @@
 # Inherited Context
 
-Generated: 2026-12-09T05:18:06Z
+Generated: 2026-12-09T05:29:47Z
 
 ## Ownership
 
@@ -31,6 +31,13 @@ This bundle is generated locally from bounded provider snapshots. It excludes ac
 | octopus_deploy | unavailable | Error: Invalid endpoint URL |
 | composio | partially_connected | No active GitHub, Slack, Notion, Gmail, Atlassian, or Google Drive connection; Identity discovery failed because no endpoint base URL is configured |
 | firecrawl | available_not_needed | Public research capability only; no private user context inherited |
+
+## Context sources
+
+| Provider | Ingestion path | Source | Status | Summary |
+|---|---|---|---|---|
+| github | connector | github-mcp-server | connected | repository: Repository metadata available through the GitHub connector |
+| github | provider | github | connected | repository: Current repository metadata and branch context available through the GitHub provider |
 
 ## Handoff guidance
 

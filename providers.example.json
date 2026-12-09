@@ -1,9 +1,9 @@
 {
   "workspace": {
     "provider": "github_copilot",
-    "repository": "owner/repository",
+    "repository": "Autonomous-Agentic-Workflows/inherit",
     "default_branch": "main",
-    "working_branch": "feature/context-handoff",
+    "working_branch": "conor-ops-inherit-provider-context",
     "visibility": "private",
     "scanner_present": true
   },
@@ -16,6 +16,12 @@
           "kind": "workspace",
           "summary": "Active coding provider for the current repository workspace"
         }
+      ],
+      "sources": [
+        {
+          "kind": "workspace",
+          "summary": "Current Copilot project workspace context"
+        }
       ]
     },
     {
@@ -26,13 +32,42 @@
           "kind": "authentication",
           "summary": "Authenticated repository access verified"
         }
+      ],
+      "sources": [
+        {
+          "kind": "repository",
+          "summary": "Repository metadata and branch context"
+        }
       ]
     },
     {
       "name": "slack",
-      "status": "partially_connected",
-      "note": "Configure the local MCP connection before importing private workspace metadata",
-      "items": []
+      "status": "connected",
+      "items": [
+        {
+          "kind": "membership_metadata",
+          "summary": "14 active conversations or channels; message contents were not inherited"
+        }
+      ],
+      "sources": [
+        {
+          "kind": "workspace_membership",
+          "summary": "Permitted workspace and channel membership metadata"
+        }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "name": "github-mcp-server",
+      "provider": "github",
+      "status": "connected",
+      "sources": [
+        {
+          "kind": "repository",
+          "summary": "Repository metadata available through the GitHub connector"
+        }
+      ]
     }
   ]
 }

@@ -23,8 +23,21 @@ class InheritContextTests(unittest.TestCase):
                     "name": "local",
                     "status": "connected",
                     "items": [{"kind": "authentication", "summary": summary}],
+                    "sources": [
+                        {"kind": "provider_workspace", "summary": "Local project metadata"}
+                    ],
                 }
             ],
+            "connectors": [
+                {
+                    "name": "github-repositories",
+                    "provider": "github",
+                    "status": "connected",
+                    "sources": [
+                        {"kind": "repository", "summary": "Repository metadata"}
+                    ],
+                }
+            ]
         }
 
     def test_sanitizes_sensitive_values(self):
@@ -65,6 +78,28 @@ class InheritContextTests(unittest.TestCase):
             with self.assertRaisesRegex(InputError, "workspace.provider"):
                 parse_input(path)
 
+    def test_example_contains_only_verified_connector_and_real_workspace(self):
+        example_path = Path(__file__).parents[1] / "providers.example.json"
+        snapshot = parse_input(example_path)
+        unverified = {
+            "claude",
+            "chatgpt",
+            "codex",
+            "grok",
+            "gemini",
+            "google_workspace",
+            "agy",
+            "gcloud",
+            "vscode",
+        }
+
+        provider_names = {provider["name"] for provider in snapshot["providers"]}
+        connector_providers = {connector["provider"] for connector in snapshot["connectors"]}
+        self.assertEqual("Autonomous-Agentic-Workflows/inherit", snapshot["workspace"]["repository"])
+        self.assertFalse(unverified & provider_names)
+        self.assertFalse(unverified & connector_providers)
+        self.assertEqual(["github-mcp-server"], [connector["name"] for connector in snapshot["connectors"]])
+
     def test_generates_both_outputs_with_credit(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
@@ -92,6 +127,18 @@ class InheritContextTests(unittest.TestCase):
             self.assertEqual("context.map.updated", events[0]["event_type"])
             self.assertIn("context_map", events[0]["payload"])
             self.assertEqual("context.provider.observed", events[1]["event_type"])
+            self.assertEqual(
+                [
+                    ("github", "connector", "repository"),
+                    ("local", "provider", "provider_workspace"),
+                ],
+                [
+                    (source["provider"], source["channel"], source["kind"])
+                    for source in inventory["sources"]
+                ],
+            )
+            self.assertEqual("2", context_map["facts"]["inherit.sources.count"])
+            self.assertIn("inherit.sources.connector.github.1", context_map["facts"])
 
     @patch("inherit_context.cli.urllib.request.urlopen")
     def test_publishes_events_to_agent_brain(self, urlopen):
