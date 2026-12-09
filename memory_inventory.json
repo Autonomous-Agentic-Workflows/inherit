@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09T03:28:00Z",
+  "bundle": {
+    "sanitized": true,
+    "excluded_categories": [
+      "account identifiers",
+      "email addresses",
+      "private message contents",
+      "direct-message names",
+      "access tokens",
+      "provider URLs",
+      "raw provider payloads"
+    ]
+  },
+  "workspace": {
+    "provider": "github_copilot",
+    "repository": "Autonomous-Agentic-Workflows/inherit",
+    "default_branch": "main",
+    "working_branch": "conor-ops-inherit-provider-context",
+    "visibility": "private",
+    "scanner_present": false
+  },
+  "providers": [
+    {
+      "name": "github",
+      "status": "connected",
+      "items": [
+        {
+          "kind": "repository",
+          "summary": "Current repository metadata and branch context"
+        },
+        {
+          "kind": "authentication",
+          "summary": "Authenticated access verified"
+        }
+      ]
+    },
+    {
+      "name": "slack",
+      "status": "connected",
+      "items": [
+        {
+          "kind": "authentication",
+          "summary": "Authenticated profile access verified"
+        },
+        {
+          "kind": "membership_metadata",
+          "summary": "14 active conversations or channels: 3 channels and 11 direct or group conversations",
+          "contents_inherited": false
+        }
+      ]
+    },
+    {
+      "name": "basic_memory",
+      "status": "connected",
+      "items": [
+        {
+          "kind": "project_metadata",
+          "summary": "Default project is available"
+        },
+        {
+          "kind": "recent_memory",
+          "summary": "No notes, observations, or relations changed in the last 30 days",
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "cloudflare",
+      "status": "connected",
+      "items": [
+        {
+          "kind": "authentication",
+          "summary": "Authenticated access verified; account details omitted"
+        }
+      ]
+    },
+    {
+      "name": "atlassian",
+      "status": "partially_connected",
+      "items": [
+        {
+          "kind": "authentication",
+          "summary": "Authenticated user access verified"
+        },
+        {
+          "kind": "accessible_resources",
+          "summary": "No accessible sites or products reported",
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "octopus_deploy",
+      "status": "unavailable",
+      "items": [],
+      "error": "Invalid endpoint URL"
+    },
+    {
+      "name": "composio",
+      "status": "partially_connected",
+      "items": [
+        {
+          "kind": "connections",
+          "summary": "No active GitHub, Slack, Notion, Gmail, Atlassian, or Google Drive connection",
+          "count": 0
+        },
+        {
+          "kind": "orgx",
+          "summary": "Identity discovery failed because no endpoint base URL is configured"
+        }
+      ]
+    },
+    {
+      "name": "firecrawl",
+      "status": "available_not_needed",
+      "items": [],
+      "note": "Public research capability only; no private user context inherited"
+    }
+  ]
+}
