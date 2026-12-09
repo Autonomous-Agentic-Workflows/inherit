@@ -159,6 +159,11 @@ def parse_input(path: Path) -> dict[str, Any]:
         normalized_provider = sanitize({**provider, "items": normalized_items})
         normalized_providers.append(normalized_provider)
 
+    if workspace["provider"] not in {provider["name"] for provider in normalized_providers}:
+        raise InputError(
+            "providers must include the workspace.provider value with an explicit connectivity status"
+        )
+
     return sanitize({"workspace": workspace, "providers": normalized_providers})
 
 

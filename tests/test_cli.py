@@ -20,7 +20,7 @@ class InheritContextTests(unittest.TestCase):
             },
             "providers": [
                 {
-                    "name": "example",
+                    "name": "local",
                     "status": "connected",
                     "items": [{"kind": "authentication", "summary": summary}],
                 }
@@ -54,6 +54,15 @@ class InheritContextTests(unittest.TestCase):
             snapshot["providers"][0]["status"] = "mystery"
             path.write_text(json.dumps(snapshot), encoding="utf-8")
             with self.assertRaises(InputError):
+                parse_input(path)
+
+    def test_rejects_missing_workspace_provider_state(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            path = Path(temporary_directory) / "provider.json"
+            snapshot = self.snapshot()
+            snapshot["providers"][0]["name"] = "example"
+            path.write_text(json.dumps(snapshot), encoding="utf-8")
+            with self.assertRaisesRegex(InputError, "workspace.provider"):
                 parse_input(path)
 
     def test_generates_both_outputs_with_credit(self):

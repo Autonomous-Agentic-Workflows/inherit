@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T05:13:17Z",
+  "generated_at": "2026-12-09T05:18:06Z",
   "created_by": "@conor-ops",
   "bundle": {
     "sanitized": true,
@@ -23,6 +23,16 @@
     "scanner_present": true
   },
   "providers": [
+    {
+      "name": "github_copilot",
+      "status": "connected",
+      "items": [
+        {
+          "kind": "workspace",
+          "summary": "Active coding provider for the current repository workspace"
+        }
+      ]
+    },
     {
       "name": "github",
       "status": "connected",

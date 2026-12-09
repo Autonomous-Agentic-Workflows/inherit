@@ -9,6 +9,16 @@
   },
   "providers": [
     {
+      "name": "github_copilot",
+      "status": "connected",
+      "items": [
+        {
+          "kind": "workspace",
+          "summary": "Active coding provider for the current repository workspace"
+        }
+      ]
+    },
+    {
       "name": "github",
       "status": "connected",
       "items": [

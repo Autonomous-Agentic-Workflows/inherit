@@ -1,12 +1,13 @@
 {
   "version": 1,
-  "updated_at": "2026-12-09T05:13:17Z",
+  "updated_at": "2026-12-09T05:18:06Z",
   "projects": {
     "inherit": {
       "name": "inherit cross-provider context",
       "status": "blocked",
-      "summary": "Sanitized context bundle for Autonomous-Agentic-Workflows/inherit; 5 ready, 2 partial, 1 unavailable providers.",
+      "summary": "Sanitized context bundle for Autonomous-Agentic-Workflows/inherit; 6 ready, 2 partial, 1 unavailable providers.",
       "completed": [
+        "github_copilot: connected",
         "github: connected",
         "slack: connected",
         "basic_memory: connected",
@@ -24,13 +25,13 @@
       "owners": [
         "@conor-ops"
       ],
-      "updated_at": "2026-12-09T05:13:17Z"
+      "updated_at": "2026-12-09T05:18:06Z"
     }
   },
   "facts": {
     "inherit.repository": "Autonomous-Agentic-Workflows/inherit",
     "inherit.created_by": "@conor-ops",
-    "inherit.connected_providers": "5",
+    "inherit.connected_providers": "6",
     "inherit.partial_providers": "2",
     "inherit.unavailable_providers": "1",
     "inherit.context_sanitized": "true"
