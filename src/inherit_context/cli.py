@@ -438,8 +438,8 @@ def create_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--brain-timeout",
         type=float,
-        default=10.0,
-        help="Agent-Brain request timeout in seconds (default: 10)",
+        default=30.0,
+        help="Agent-Brain request timeout in seconds (default: 30)",
     )
     return parser
 
