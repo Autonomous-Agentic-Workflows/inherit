@@ -1,7 +1,12 @@
+.venv/
 __pycache__/
 *.py[cod]
-.venv/
+*.egg-info/
 build/
 dist/
-*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
+# Scratch clones used only to copy code out of (never commit)
+agent-hub-src/

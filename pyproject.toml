@@ -3,17 +3,28 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "inherit-context"
+name = "inherit"
 version = "0.1.0"
-description = "Build sanitized cross-provider context handoff bundles."
+description = "Sanitized context bundling for agent and model artifacts: source selection -> inspect -> sanitize -> inventory -> bundle."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Proprietary" }
-authors = [{ name = "Conor Gold" }]
+license = "MIT"
+authors = [{ name = "Autonomous Agentic Workflows" }]
+keywords = ["agents", "context", "sanitization", "memory", "handoff"]
+# Standard library only: the scanner, redactor, and CLI have no third-party imports.
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
 
 [project.scripts]
-inherit-context = "inherit_context.cli:main"
+inherit = "inherit.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["inherit"]
 
+[tool.setuptools.package-data]
+inherit = ["SENSITIVE_REPOS.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
