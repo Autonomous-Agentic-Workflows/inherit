@@ -21,8 +21,9 @@ Expected behavior: show issue fields and linked comments; flag both approval and
 2. Build the packet. Point out the issue link, comment links, redacted sensitive patterns, and read-only boundary.
 3. Show the conflict note. Explain that keyword signals are review prompts and that the app does not choose which approval statement wins.
 4. Show `DEMO-41` under unverified references. Do not claim its state until it is fetched separately.
-5. Invoke the two Rovo MCP actions from a compatible client: **Get Jira issue context** and **Build an Inherit handoff**. Confirm they return data only for an issue available to the invoking user.
-6. Finish by showing the skill instructions and the required install permissions.
+5. Open the **Inherit Handoff** Rovo Agent. Confirm it references the skill and its two read-only actions, then ask it to build a handoff for `DEMO-42`.
+6. Invoke the two Rovo MCP actions from a compatible client: **Get Jira issue context** and **Build an Inherit handoff**. Confirm they return data only for an issue available to the invoking user.
+7. Finish by showing the skill instructions and the required install permissions.
 
 ## Registration and installation checklist
 

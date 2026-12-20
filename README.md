@@ -58,7 +58,7 @@ Get-Content memory_inventory.json
 
 ## Jira and Rovo extension (release candidate)
 
-The `forge-app/` directory contains the planned Jira issue panel, two read-only Rovo MCP actions, a Rovo skill, and a synthetic judge scenario. Registration, installation, and external MCP invocation are not yet verified; the Forge manifest still needs its registered app ID. See [`forge-app/README.md`](forge-app/README.md) and [`forge-app/DEMO.md`](forge-app/DEMO.md).
+The `forge-app/` directory contains the planned Jira issue panel, two read-only Rovo MCP actions, a Rovo Agent linked to its skill, and a synthetic judge scenario. Registration, installation, and external MCP invocation are not yet verified; the Forge manifest still needs its registered app ID. See [`forge-app/README.md`](forge-app/README.md) and [`forge-app/DEMO.md`](forge-app/DEMO.md).
 
 ## Contributing
 

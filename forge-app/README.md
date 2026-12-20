@@ -1,6 +1,6 @@
 # Inherit for Jira (Forge source)
 
-This app extends the existing `inherit` Python context-bundling project with a Jira issue panel, two read-only Rovo MCP actions, and a reusable Rovo skill. It reads one issue with the invoking user's Jira permissions and builds a portable handoff with source links, keyword review signals, unverified dependencies and a clear approval boundary.
+This app extends the existing `inherit` Python context-bundling project with a Jira issue panel, two read-only Rovo MCP actions, a Rovo Agent, and its reusable Rovo skill. The Agent references the skill and its two actions. It reads one issue with the invoking user's Jira permissions and builds a portable handoff with source links, keyword review signals, unverified dependencies and a clear approval boundary.
 
 The Forge app and skill are a release candidate. `manifest.yml` contains a placeholder app ID; registration, deployment, installation, MCP invocation and Devpost submission are not yet verified.
 
@@ -9,6 +9,7 @@ The Forge app and skill are a release candidate. `manifest.yml` contains a place
 - `src/frontend/index.jsx` — Jira issue panel UI.
 - `src/index.js` — Forge resolver and the two Rovo action handlers.
 - `src/handoff.js` — bounded issue normalization, sensitive-pattern masking and deterministic packet generation.
+- `manifest.yml` — registers the Agent, MCP module, skill, issue panel and read-only actions.
 - `skills/inherit-handoff/SKILL.md` — reusable Inherit procedure packaged as a Rovo skill.
 - `demo/issue-DEMO-42.json` and `DEMO.md` — synthetic scenario and judge walkthrough.
 
