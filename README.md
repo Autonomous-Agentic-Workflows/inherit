@@ -54,7 +54,11 @@ Get-Content memory_inventory.json
 ## Outputs
 
 - `inherited_context.md` - human-readable sanitized context summary.
-- `memory_inventory.json` - machine-readable inventory of discovered memory/context items.
+- `memory_inventory.json` - machine-readable inventory of discovered context items.
+
+## Jira and Rovo extension (release candidate)
+
+The `forge-app/` directory contains the planned Jira issue panel, two read-only Rovo MCP actions, a Rovo Agent linked to its skill, and a synthetic judge scenario. Registration, installation, and external MCP invocation are not yet verified; the Forge manifest still needs its registered app ID. See [`forge-app/README.md`](forge-app/README.md) and [`forge-app/DEMO.md`](forge-app/DEMO.md).
 
 ## Contributing
 
@@ -86,4 +90,4 @@ See `ARCHITECTURE.md` for the context-bundle pipeline and sanitization boundarie
 
 ### Security considerations
 - Do not include secrets, tokens, keys, account identifiers, or full wallet identifiers in bundles.
-- Keep the scanner conservative and opt-in; avoid broad filesystem collection by default.
+- Keep the scanner conservative and opt-in by default.

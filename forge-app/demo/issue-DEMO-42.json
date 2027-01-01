@@ -1,0 +1,16 @@
+{
+  "issueKey": "DEMO-42",
+  "summary": "Prepare a release",
+  "status": "In Progress",
+  "description": "Staging approval is outstanding. Depends on DEMO-41 integration verification.",
+  "comments": [
+    {
+      "created": "2026-12-19T16:00:00Z",
+      "text": "Release approved."
+    },
+    {
+      "created": "2026-12-20T15:00:00Z",
+      "text": "Approval postponed until integration verification is complete."
+    }
+  ]
+}
